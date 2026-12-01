@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:26.13.0-alpine AS builder
+FROM node:26.13.1-alpine AS builder
 WORKDIR /app
 
 RUN apk add --no-cache git openssh && npm install -g pnpm@12.18.0
@@ -29,7 +29,7 @@ RUN --mount=type=secret,id=github_token \
     VITE_MEDIA_URL="${VITE_MEDIA_URL}" \
     pnpm run build
 
-FROM nginx:1.31.9-alpine AS runner
+FROM nginx:1.31.10-alpine AS runner
 
 EXPOSE 3000
 
