@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react'
 
-export type WikiLanguage = 'c' | 'go'
+export type WikiLanguage = 'c' | 'go' | 'rust'
 
-const LANGUAGES: readonly WikiLanguage[] = ['c', 'go']
+const LANGUAGES: readonly WikiLanguage[] = ['c', 'go', 'rust']
 
 const DEFAULT_LANGUAGE: WikiLanguage = 'c'
 const STORAGE_KEY = 'wiki-language'
@@ -68,8 +68,8 @@ export function setWikiLanguage(language: WikiLanguage) {
 }
 
 /**
- * The programming language the reader last chose in a C/Go code group. All
- * code groups and language-specific blocks follow it.
+ * The programming language the reader last chose in a C, Go or Rust code
+ * group. All code groups and language-specific blocks follow it.
  */
 export function useWikiLanguage(): WikiLanguage {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)

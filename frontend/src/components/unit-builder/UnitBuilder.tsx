@@ -309,7 +309,9 @@ export default function UnitBuilder({ config }: UnitBuilderProps) {
   const tileRefs = useRef(new Map<string, HTMLDivElement>())
   const libraryTileRefs = useRef(new Map<string, HTMLDivElement>())
   const [unitName, setUnitName] = useState('')
-  const [copiedLanguage, setCopiedLanguage] = useState<'c' | 'go' | null>(null)
+  const [copiedLanguage, setCopiedLanguage] = useState<
+    'c' | 'go' | 'rust' | null
+  >(null)
   const [selected, setSelected] = useState<SelectedComponent[]>([])
   const [highlights, setHighlights] = useState<Highlights>({
     properties: {},
@@ -350,6 +352,9 @@ export default function UnitBuilder({ config }: UnitBuilderProps) {
     JSON.stringify(codeUnitName),
     ...componentIds.map((id) => JSON.stringify(id)),
   ].join(', ')})`
+  const rustCreationCall = `let _ = act.create_unit(${cString(
+    codeUnitName,
+  )}, &[${componentIds.map(cString).join(', ')}]);`
 
   useEffect(() => {
     const hasHighlights =
@@ -729,10 +734,13 @@ export default function UnitBuilder({ config }: UnitBuilderProps) {
     } else returnToAssembly(drag)
   }
 
-  async function copyCall(language: 'c' | 'go') {
-    await navigator.clipboard.writeText(
-      language === 'c' ? creationCall : goCreationCall,
-    )
+  async function copyCall(language: 'c' | 'go' | 'rust') {
+    const calls = {
+      c: creationCall,
+      go: goCreationCall,
+      rust: rustCreationCall,
+    }
+    await navigator.clipboard.writeText(calls[language])
     setCopiedLanguage(language)
 
     if (copiedTimeout.current) window.clearTimeout(copiedTimeout.current)
@@ -1057,6 +1065,7 @@ export default function UnitBuilder({ config }: UnitBuilderProps) {
                 [
                   { language: 'c', label: 'C', code: creationCall },
                   { language: 'go', label: 'Go', code: goCreationCall },
+                  { language: 'rust', label: 'Rust', code: rustCreationCall },
                 ] as const
               ).map(({ language, label, code }) => (
                 <div
