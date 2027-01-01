@@ -10,4 +10,4 @@ template:
       - name: net-guard
         image: ghcr.io/paulicstudios/alpine-iptables:latest@sha256:3bcd6c8e4661e4987c88b240de32e81045b3d7e323a010f0ab2c07132a5c2f3f
       - name: clone-repo
-        image: alpine/git:v2.54.1@sha256:2306e2b05ee0ef99f5d25b0779f645b24ae9f91ba187107503592fcdfe78da3a
+        image: alpine/git:v2.56.1@sha256:6b1d697616ee661cada7b2eb3e46202087ccb6aa14cdee2b316b3cf0f2930d06
